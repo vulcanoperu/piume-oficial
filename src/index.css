@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply font-sans bg-brand-white;
+    color: #424530; /* Fern */
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  /* Texto base sobre fondos oscuros (Fern) */
+  h1, h2, h3 { @apply font-serif; font-weight: 500; line-height: 1.1; }
+  h4, h5, h6 { @apply font-sans font-medium; }
+
+  /*
+   * Párrafos: Fern al 88% — nítido, compacto
+   * rgb(66, 69, 48) = #424530
+   */
+  p {
+    @apply font-sans;
+    font-weight: 400;
+    color: #424530;          /* Fern 100% — máxima nitidez */
+    font-size: 1.125rem;     /* 18px */
+    line-height: 1.5;
+    max-width: 65ch;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply text-xs font-sans font-semibold uppercase tracking-label text-brand-earth mb-5 block;
+  }
+  .badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-sans font-medium uppercase tracking-label;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-3 bg-brand-ink text-brand-white px-8 py-4 rounded-full text-sm font-sans font-medium
+           hover:bg-brand-terracotta transition-colors duration-300;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-3 border border-brand-ink/25 text-brand-ink px-8 py-4 rounded-full text-sm font-sans font-medium
+           hover:border-brand-ink hover:bg-brand-ink hover:text-brand-white transition-all duration-300;
+  }
+  .card {
+    @apply bg-brand-white rounded-2xl border border-brand-sand/80 overflow-hidden
+           hover:border-brand-earth/40 hover:shadow-lg transition-all duration-500;
+  }
+
+  /* Texto descriptivo principal — nítido, tamaño generoso */
+  .body-desc {
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-weight: 400;
+    color: #424530;          /* Fern 100% */
+    font-size: 1.125rem;     /* 18px */
+    line-height: 1.5;
+  }
+
+  /* Texto apoyo secundario */
+  .body-muted {
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-weight: 400;
+    color: rgba(66, 69, 48, 0.82);   /* ligeramente suavizado */
+    font-size: 1.0625rem;            /* 17px */
+    line-height: 1.5;
+  }
+}
+
+@layer utilities {
+  /* Patrón andino sutil con el color Fern */
+  .bg-andean {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13 0h14v13h13v14H27v13H13V27H0V13h13V0z' fill='none' stroke='%23A58E74' stroke-width='0.6' stroke-opacity='0.18'/%3E%3C/svg%3E");
+    background-size: 40px 40px;
+  }
+}
+
+/* ── Hero Slider ── */
+@keyframes sliderProgress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
